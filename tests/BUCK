@@ -1,0 +1,35 @@
+load("//:cases.bzl", "CASES")
+
+prebuilt_cxx_library(
+    name = "headers",
+    header_only = True,
+    header_dirs = ["//:source[test]"],
+)
+
+[
+    cxx_binary(
+        name = case + "_bin",
+        srcs = ["//:source[{}]".format(case)] + {
+            "long_tag": ["//:source[check]"],
+            "short_tag": ["//:source[check]"],
+            "strip_rw": ["//:source[strip]"],
+        }.get(case, []),
+        deps = [":headers", "//:config", "//:internal", "//:tiff"],
+    )
+    for case in CASES
+]
+
+[
+    sh_test(
+        name = case,
+        test = "run.sh",
+        args = ["$(location :{}_bin)".format(case)],
+    )
+    for case in CASES
+]
+
+cxx_test(
+    name = "smoke",
+    srcs = ["consumer.cc"],
+    deps = ["//:tiffxx"],
+)

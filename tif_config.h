@@ -1,0 +1,21 @@
+#pragma once
+#include "tiffconf.h"
+
+#define CXX_SUPPORT 1
+#define HAVE_ASSERT_H 1
+#define HAVE_DECL_OPTARG 1
+#define HAVE_FCNTL_H 1
+#define HAVE_GETOPT 1
+#define HAVE_MMAP 1
+#define HAVE_STRINGS_H 1
+#define HAVE_SYS_TYPES_H 1
+#define HAVE_UNISTD_H 1
+#define HAVE_JPEGTURBO_DUAL_MODE_8_12 1
+#define LZMA_SUPPORT 1
+#define SIZEOF_SIZE_T 8
+#define TIFF_SIZE_FORMAT "zu"
+#define TIFF_SSIZE_FORMAT PRId64
+#define STRIP_SIZE_DEFAULT 8192
+#define TIFF_MAX_DIR_COUNT 1048576
+#define ZSTD_SUPPORT 1
+#define WORDS_BIGENDIAN 0

@@ -47,6 +47,16 @@ for style in static shared; do
     readelf -d "$exe" > "$style.elf"
 done
 grep -F 'Shared library: [libtiffxx.so.6]' shared.elf
+# A compatible host library can hide a missing transitive runtime path.
+env -u LD_LIBRARY_PATH ldd "$exe" > shared.ldd
+for soname in libjpeg.so.62 liblzma.so.5 libz.so.1 libzstd.so.1; do
+    resolved=$(awk -v lib="$soname" '$1 == lib {print $3}' shared.ldd)
+    if [[ $resolved != "$work/buck-out/"* ]]; then
+        echo "Expected $soname from the consumer build, got $resolved" >&2
+        cat shared.ldd >&2
+        exit 1
+    fi
+done
 if grep -F 'Shared library: [libtiffxx.so.6]' static.elf; then
     echo "Unexpected shared dependency in the static consumer" >&2
     exit 1

@@ -62,7 +62,11 @@ cxx_library(
         "tiffio.h": ":source[tiffio.h]",
         "tiffvers.h": ":source[tiffvers.h]",
     },
-    deps = [":config", ":internal", ":jpeg", ":xz", ":zlib", ":zstd"],
+    deps = [":config", ":internal"],
+    # GNU ld needs the codec DSOs on the final link line. At runtime the
+    # executable's DT_RUNPATH only resolves its own direct dependencies.
+    exported_deps = [":jpeg", ":xz", ":zlib", ":zstd"],
+    linker_flags = ["-Wl,-rpath,$ORIGIN"],
     exported_linker_flags = ["-lm"],
     soname = "libtiff.so.6",
     visibility = ["PUBLIC"],
@@ -75,6 +79,7 @@ cxx_library(
     exported_headers = {"tiffio.hxx": ":source[tiffio.hxx]"},
     deps = [":config", ":internal"],
     exported_deps = [":tiff"],
+    linker_flags = ["-Wl,-rpath,$ORIGIN"],
     soname = "libtiffxx.so.6",
     visibility = ["PUBLIC"],
 )
